@@ -1,0 +1,15 @@
+interface:
+  display_name: Curar contenido SEO
+  short_description: Crea informes Word para actualizar artículos SEO
+  default_prompt: Analiza este artículo y entrega un informe Word descargable con
+    tareas claras para el redactor, datos verificados, propuestas de ampliación
+    y FAQs cuando aporten valor.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
