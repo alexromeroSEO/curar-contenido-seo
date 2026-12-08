@@ -25,26 +25,7 @@ Preservar el sentido y la voz del artículo. Auditar y proponer cambios; reescri
 
 ## Informe Word para el redactor
 
-Entregar **siempre un archivo `.docx` descargable** como resultado principal del análisis, incluso cuando la entrada sea una URL.
-
-Para generar el `.docx`, priorizar el script incluido [scripts/generar_informe_docx.py](./scripts/generar_informe_docx.py) (requiere `python-docx`), que aplica automáticamente la maquetación, márgenes, anchos proporcionales (40 % / 60 %), cabeceras repetibles, enlaces clicables y prevención de cortes de fila. Pasarle un JSON mediante `--input datos.json --output informe.docx` (o por `stdin`) con esta estructura:
-
-```json
-{
-  "article_title": "Título del artículo",
-  "market": "España",
-  "review_date": "2026-10-21",
-  "url": "https://ejemplo.com/articulo/",
-  "block1_changes": [
-    { "section": "H2 o ubicación literal", "change": "Qué modificar, por qué y [fuente](https://...)." }
-  ],
-  "block2_expansions": [
-    { "section": "H2/H3 propuesto", "content": "Objetivo, puntos clave, ubicación y [fuente](https://...)." }
-  ]
-}
-```
-
-El script admite **negritas** (`**texto**`), listas (`- elemento`) y enlaces clicables (`[texto](https://...)`) dentro de cada celda, así como un objeto opcional `"labels"` para traducir los títulos y encabezados cuando el informe se redacte en otro idioma. Si el entorno no permite ejecutar scripts locales pero cuenta con una skill o herramienta nativa de documentos Word (por ejemplo, en Claude.ai o ChatGPT), usarla respetando exactamente los criterios de estructura y presentación definidos abajo.
+Entregar **siempre un archivo `.docx` descargable** como resultado principal del análisis, incluso cuando la entrada sea una URL. Usar la capacidad o herramienta de generación de documentos Word disponible en el entorno (por ejemplo, la herramienta nativa de documentos en Gemini, Claude o ChatGPT, o `python-docx` en entornos locales) respetando estrictamente los criterios de estructura y presentación definidos abajo.
 
 Facilitar el enlace o ruta de descarga y añadir en el chat solo un resumen muy breve de las acciones prioritarias. Redactar el informe en el idioma del artículo o en el solicitado; cuando sea distinto del español, traducir de forma natural los títulos y encabezados de tabla definidos abajo.
 

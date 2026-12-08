@@ -26,13 +26,11 @@ En lugar de reescribir un artículo entero (perdiendo la voz original o introduc
 
 ```text
 curar-contenido-seo/
-├── SKILL.md                          # Instrucciones maestras (estándar abierto Agent Skills)
-├── scripts/
-│   └── generar_informe_docx.py       # Generador determinista del informe Word (.docx)
+├── SKILL.md            # Instrucciones maestras (100 % declarativo, sin código ejecutable)
 ├── agents/
-│   └── openai.yaml                   # Metadatos de interfaz para ChatGPT y Codex
+│   └── openai.yaml     # Metadatos de interfaz para ChatGPT y Codex
 ├── assets/
-│   └── icon.svg                      # Icono de la skill
+│   └── icon.svg        # Icono de la skill
 ├── README.md
 └── LICENSE
 ```
@@ -83,25 +81,13 @@ npx skills add alexromeroSEO/curar-contenido-seo
 
 ### 4. Gemini (Web / Gems y Gemini CLI)
 
-**En Gemini Web (Gems):**
-1. Descarga [`SKILL.md`](./SKILL.md) (o copia su contenido en bruto desde el botón *Raw* de GitHub).
-2. Crea un nuevo **Gem** en Gemini.
-3. Sube `SKILL.md` en la sección de **Conocimiento / Archivos** (o pega sus instrucciones) e indica al Gem que siga estrictamente ese procedimiento.
+**En Gemini Web (Skills / Gems):**
+1. **Con Skills personalizadas:** descarga el paquete `.zip` desde **Code → Download ZIP** ([enlace directo](https://github.com/alexromeroSEO/curar-contenido-seo/archive/refs/heads/main.zip)) y súbelo como skill personalizada (no contiene scripts ejecutables, por lo que es compatible con el sandbox de Gemini).
+2. **Con Gems:** descarga [`SKILL.md`](./SKILL.md) (o copia su contenido desde *Raw*), crea un nuevo **Gem** y súbelo como archivo de conocimiento o instrucción.
 
 **En Gemini CLI:**
 ```bash
 git clone https://github.com/alexromeroSEO/curar-contenido-seo.git .agents/skills/curar-contenido-seo
-```
-
----
-
-## Requisito para generar el `.docx` en entornos locales
-
-En entornos locales con terminal (Google Antigravity, Claude Code, Codex CLI o Gemini CLI), la skill incluye [`scripts/generar_informe_docx.py`](./scripts/generar_informe_docx.py) para maquetar el informe Word con márgenes, anchos proporcionales (40 % / 60 %), cabeceras repetibles y enlaces clicables de forma consistente.
-
-Solo requiere Python 3.9+ y `python-docx`:
-```bash
-pip install python-docx
 ```
 
 ---
